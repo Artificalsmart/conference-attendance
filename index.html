@@ -543,5 +543,5 @@ async function loadInterests(){
 }
 async function submitRegistration(event){event.preventDefault();if(busy||!interestsReady)return;const interests=Array.from(document.querySelectorAll('input[name="interest"]:checked'),el=>el.value);if(!interests.length){showMessage("برجاء اختيار مجال اهتمام واحد على الأقل.","error");return;}const payload={name:$("fullName").value,phone:normalizePhone($("newPhone").value),email:$("email").value,nationalId:$("nationalId").value,interests,other:$("otherInterest").value,consent:$("consent").checked};setBusy(true);showMessage("جاري إرسال طلب العضوية...","info");try{const r=await api("registerNewMember",payload);showMessage(r.message,r.success?"success":"error");if(r.success){$("registrationForm").reset();$("otherSection").classList.add("hidden");$("otherInterest").required=false;}}catch(e){handleError();}finally{setBusy(false);}}
 async function loadLogo(){try{const r=await api("getLogo");if(r.success&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(r.logoUrl)){$("officialLogo").src=r.logoUrl;$("officialLogo").classList.remove("hidden");}}catch(e){}}
-setBusy(false);loadInterests();loadLogo();
+setBusy(false);loadInterests();//loadLogo();
 </script></body></html>
