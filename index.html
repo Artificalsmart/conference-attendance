@@ -2,35 +2,548 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مركز المؤتمر | تسجيل الحضور</title>
+  <title>مركز المؤتمر | العضويات والحضور</title>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
 
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background: #10243a;
-        }
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-        iframe {
-            display: block;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+    body {
+      margin: 0;
+      padding: 20px 12px;
+      background: #f0f3f7;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #17365d;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px #17365d18;
+    }
+
+    .header {
+      background: #142b49;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 4px solid #c4a46b;
+    }
+
+    .header h1 {
+      font-size: 30px;
+      margin: 0 0 12px;
+      color: #e0c28a;
+    }
+
+    .header p {
+      font-size: 15px;
+      line-height: 1.9;
+      margin: 0;
+    }
+
+    .header h2 {
+      font-size: 16px;
+      margin: 20px 0 0;
+      color: #e0c28a;
+    }
+
+    .content {
+      padding: 25px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin: 16px 0 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #c4a46b;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 8px;
+      background: #17365d;
+      color: white;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #e9eef5;
+      color: #17365d;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: normal;
+      line-height: 1.8;
+      margin: 10px 0;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .interests {
+      border: 1px solid #dbe2eb;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .message {
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+      line-height: 1.8;
+      white-space: pre-line;
+      font-size: 14px;
+    }
+
+    .success {
+      background: #e7f6ec;
+      color: #166534;
+    }
+
+    .error {
+      background: #fce8e8;
+      color: #991b1b;
+    }
+
+    .info {
+      background: #edf2f8;
+      color: #17365d;
+    }
+
+    .note {
+      color: #64748b;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 11px;
+      color: #64748b;
+      line-height: 1.8;
+    }
+  </style>
+
+
+<style>
+:root {
+  --primary: #2459A3;
+  --secondary: #659900;
+  --background: #F3F6F9;
+  --white: #FFFFFF;
+}
+
+body {
+  background: var(--background);
+  color: var(--primary);
+}
+
+.container {
+  border-radius: 20px;
+  box-shadow: 0 10px 40px #2459A315;
+}
+
+.header {
+  background: var(--white);
+  color: var(--primary);
+  padding: 28px 20px;
+  border-bottom: 4px solid var(--secondary);
+}
+
+.official-logo {
+  display: block;
+  width: 240px;
+  max-width: 85%;
+  height: auto;
+  margin: 0 auto 22px;
+  object-fit: contain;
+}
+
+.header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.header p {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.9;
+}
+
+.header-line {
+  width: 65px;
+  height: 4px;
+  border-radius: 10px;
+  background: var(--secondary);
+  margin: 20px auto;
+}
+
+.header h2 {
+  color: var(--secondary);
+  font-size: 19px;
+  margin-top: 12px;
+}
+
+.english-title {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+button {
+  background: var(--primary);
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: #194681;
+}
+
+#attendanceBtn,
+#registerBtn {
+  background: var(--secondary);
+}
+
+#attendanceBtn:hover:not(:disabled),
+#registerBtn:hover:not(:disabled) {
+  background: #527D00;
+}
+
+.secondary {
+  background: #EAF0F8;
+  color: var(--primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--secondary);
+}
+
+input[type="checkbox"] {
+  accent-color: var(--secondary);
+}
+
+.footer {
+  background: #F8FAFC;
+  color: var(--primary);
+  border-top: 2px solid var(--secondary);
+}
+
+.header {
+  background: #142b49;
+  color: #ffffff;
+  border-bottom: 4px solid #659900;
+}
+
+.official-logo {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 16px;
+  width: 220px;
+  max-width: 85%;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.header h1 {
+  color: #ffffff;
+}
+
+.header p {
+  color: #ffffff;
+}
+
+.header h2 {
+  color: #b4d96a;
+}
+
+.header-line {
+  background: #84b52c;
+}
+
+.english-title {
+  color: #d1dbea;
+}
+.message.success {
+  background: #e7f6ec;
+  color: #166534;
+  border: 1px solid #b8dfc4;
+  border-right: 5px solid #659900;
+  border-radius: 12px;
+  padding: 22px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+</style>
 </head>
 
 <body>
 
-    <iframe
-        title="نظام تسجيل العضويات والحضور"
-        src="https://script.google.com/macros/s/AKfycbwTFuVoN63kHWC8hwIaaUh__5niVzDAvpsyTiFbngvraK4A-cUoMg_ieAtDO1CfkZE/exec">
-    </iframe>
+<div class="container">
 
-</body>
-</html>
+ 
+<header class="header">
+
+  <img
+    id="officialLogo"
+    class="official-logo hidden"
+    alt="شعار مركز المؤتمر"
+  >
+
+  <p>
+    للدراسات السياسية والإستراتيجية
+    <br>
+    وبناء الكوادر
+  </p>
+
+  <div class="header-line"></div>
+
+  <h2>نظام تسجيل العضويات والحضور</h2>
+
+  <div class="english-title">
+    Membership & Attendance System
+  </div>
+
+</header>
+
+
+  <main class="content">
+
+    <label for="memberType">نوع العضوية</label>
+
+    <select id="memberType" onchange="changeMode()">
+      <option value="current">عضو حالي</option>
+      <option value="new">عضو جديد</option>
+    </select>
+
+    <!-- Current Member -->
+
+    <section id="currentSection">
+
+      <label for="currentPhone">رقم الهاتف المسجل</label>
+
+      <input id="currentPhone"
+             type="tel"
+             inputmode="tel"
+             dir="ltr"
+             placeholder="01XXXXXXXXX"
+             oninput="resetLookup()">
+
+      <button id="searchBtn"
+              class="secondary"
+              onclick="searchMember()">
+        إرسال رمز التحقق
+      </button>
+
+      <div id="otpSection" class="hidden">
+
+  <label for="otpCode">رمز التحقق</label>
+
+  <input id="otpCode"
+         type="text"
+         inputmode="numeric"
+         autocomplete="one-time-code"
+         maxlength="6"
+         dir="ltr"
+         placeholder="000000"
+         oninput="updateAttendanceButton()">
+
+  <p class="note">
+    رمز التحقق صالح لمدة 5 دقائق.
+  </p>
+
+</div>
+
+
+      <button id="attendanceBtn"
+              onclick="submitAttendance()"
+              disabled>
+        تأكيد الحضور
+      </button>
+
+      <p class="note">
+        يتم تسجيل يوم وتاريخ وساعة الحضور
+        تلقائياً بتوقيت القاهرة.
+      </p>
+
+    </section>
+
+    <!-- New Member -->
+
+    <section id="newSection" class="hidden">
+
+      <form id="registrationForm"
+            onsubmit="submitRegistration(event)">
+
+        <label for="fullName">الاسم بالكامل</label>
+        <input id="fullName"
+               type="text"
+               minlength="5"
+               maxlength="150"
+               required>
+
+        <label for="newPhone">رقم الهاتف</label>
+        <input id="newPhone"
+               type="tel"
+               dir="ltr"
+               required>
+
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email"
+               type="email"
+               dir="ltr"
+               maxlength="254"
+               required>
+
+        <label for="nationalId">رقم البطاقة الشخصية</label>
+        <input id="nationalId"
+               type="text"
+               inputmode="numeric"
+               dir="ltr"
+               maxlength="14"
+               pattern="[0-9]{14}"
+               required>
+
+        <label>مجالات الاهتمام</label>
+
+        <div id="interests" class="interests">
+          جاري تحميل الاهتمامات...
+        </div>
+
+        <div id="otherSection" class="hidden">
+          <label for="otherInterest">اهتمام آخر</label>
+          <textarea id="otherInterest"
+                    maxlength="250"
+                    rows="3"></textarea>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox"
+                 id="consent"
+                 required>
+
+          <span>
+            أوافق على جمع ومعالجة البيانات المدخلة
+            لأغراض إدارة العضوية وتسجيل الحضور
+            والتواصل بشأن أنشطة المركز.
+          </span>
+        </label>
+
+        <button id="registerBtn" type="submit">
+          إرسال طلب العضوية
+        </button>
+
+        <p class="note">
+          يخضع طلب العضوية للمراجعة والاعتماد
+          من إدارة المركز.
+        </p>
+
+      </form>
+
+    </section>
+
+    <div id="message" class="message hidden"
+         role="status" aria-live="polite"></div>
+
+  </main>
+
+  <footer class="footer">
+    مركز المؤتمر للدراسات السياسية والإستراتيجية
+    وبناء الكوادر
+    <br>
+    Membership & Attendance System
+  </footer>
+
+</div>
+
+<script>
+const API = "https://conference-attendance-api.assemmohamed331.workers.dev/";
+const $ = id => document.getElementById(id);
+let busy = false;
+let interestsReady = false;
+function normalizePhone(v) { return String(v||"").trim().replace(/[\s-]/g, "").replace(/^\+20/,"0"); }
+async function api(action,payload={}) {
+  const r = await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,payload}),cache:"no-store",credentials:"omit"});
+  const result = await r.json();
+  if (!result || typeof result.success !== "boolean") throw Error("Invalid response");
+  return result;
+}
+function showMessage(text,type) { $("message").textContent=text; $("message").className="message "+type; }
+function clearMessage(){ $("message").className="message hidden"; $("message").textContent=""; }
+function changeMode(){ const current=$("memberType").value==="current"; $("currentSection").classList.toggle("hidden",!current); $("newSection").classList.toggle("hidden",current); resetLookup(); }
+function setBusy(v){ busy=v; for(const id of ["searchBtn","memberType","currentPhone"]) $(id).disabled=v; $("registerBtn").disabled=v||!interestsReady; updateAttendanceButton(); }
+function resetLookup(){ $("otpCode").value=""; $("otpSection").classList.add("hidden"); updateAttendanceButton(); clearMessage(); }
+function updateAttendanceButton(){ $("otpCode").disabled=busy; $("attendanceBtn").disabled=busy||$("otpSection").classList.contains("hidden")||!/^\d{6}$/.test($("otpCode").value.trim()); }
+function handleError(){ showMessage("تعذر تنفيذ العملية. برجاء المحاولة مرة أخرى.","error"); }
+async function searchMember(){
+ if(busy)return; const phone=normalizePhone($("currentPhone").value);
+ if(!/^01[0125]\d{8}$/.test(phone)){showMessage("برجاء إدخال رقم هاتف صحيح.","error");return;}
+ resetLookup();setBusy(true);showMessage("جاري التحقق من بيانات العضوية...","info");
+ try{const r=await api("sendOTP",{phone}); if(r.alreadyAttended){showMessage(r.message,"success");}else if(r.success){$("otpSection").classList.remove("hidden");showMessage(r.message,"info");}else showMessage(r.message,"error");}catch(e){handleError();}finally{setBusy(false);if(!$("otpSection").classList.contains("hidden"))$("otpCode").focus();}
+}
+async function submitAttendance(){
+ if(busy)return; const phone=normalizePhone($("currentPhone").value),otp=$("otpCode").value.trim(); if(!/^\d{6}$/.test(otp))return;
+ setBusy(true);showMessage("جاري التحقق وتسجيل الحضور...","info");
+ try{const r=await api("verifyOTP",{phone,otp});if(r.success){resetLookup();$("currentPhone").value="";showMessage(r.message+"\nالاسم: "+r.name+"\nاليوم: "+r.day+"\nالتاريخ: "+r.date+"\nالساعة: "+r.time,"success");}else showMessage(r.message,"error");}catch(e){handleError();}finally{setBusy(false);}
+}
+async function loadInterests(){
+ try{const r=await api("getInterests");if(!r.success||!Array.isArray(r.items))throw Error();const c=$("interests");c.replaceChildren();for(const item of r.items){const l=document.createElement("label"),cb=document.createElement("input"),s=document.createElement("span");l.className="checkbox-row";cb.type="checkbox";cb.name="interest";cb.value=item;s.textContent=item;cb.addEventListener("change",()=>{if(item==="أخرى"){$("otherSection").classList.toggle("hidden",!cb.checked);$("otherInterest").required=cb.checked;}});l.append(cb,s);c.append(l);}interestsReady=true;}catch(e){$("interests").textContent="تعذر تحميل الاهتمامات. أعد فتح الصفحة.";}finally{$("registerBtn").disabled=busy||!interestsReady;}
+}
+async function submitRegistration(event){event.preventDefault();if(busy||!interestsReady)return;const interests=Array.from(document.querySelectorAll('input[name="interest"]:checked'),el=>el.value);if(!interests.length){showMessage("برجاء اختيار مجال اهتمام واحد على الأقل.","error");return;}const payload={name:$("fullName").value,phone:normalizePhone($("newPhone").value),email:$("email").value,nationalId:$("nationalId").value,interests,other:$("otherInterest").value,consent:$("consent").checked};setBusy(true);showMessage("جاري إرسال طلب العضوية...","info");try{const r=await api("registerNewMember",payload);showMessage(r.message,r.success?"success":"error");if(r.success){$("registrationForm").reset();$("otherSection").classList.add("hidden");$("otherInterest").required=false;}}catch(e){handleError();}finally{setBusy(false);}}
+async function loadLogo(){try{const r=await api("getLogo");if(r.success&&/^data:image\/(png|jpeg|webp|gif);base64,/.test(r.logoUrl)){$("officialLogo").src=r.logoUrl;$("officialLogo").classList.remove("hidden");}}catch(e){}}
+setBusy(false);loadInterests();loadLogo();
+</script></body></html>
